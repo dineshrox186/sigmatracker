@@ -156,3 +156,20 @@ html,body,#root,button,a,input,select,textarea,[role="button"]{-webkit-tap-highl
 .exam-switch button.selected{background:var(--paper);border-color:#d8dacf;color:var(--ink);box-shadow:0 1px 2px rgba(30,35,25,.05)}
 .exam-switch button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .exam-switch button svg{flex-shrink:0}
+
+/* Non-blocking onboarding coachmark: highlight only the current control. */
+.tour-highlight{position:relative;z-index:45;outline:2px solid var(--accent)!important;outline-offset:4px;box-shadow:0 0 0 6px rgba(102,123,85,.13);border-radius:4px}
+.tour-coachmark{position:fixed;z-index:100;box-sizing:border-box;width:min(340px,calc(100vw - 24px));padding:17px 18px 14px;background:var(--paper);border:1px solid #d9ddcf;border-top:3px solid var(--accent);box-shadow:0 16px 44px rgba(35,42,30,.18);color:var(--ink);border-radius:5px}
+.tour-kicker{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--accent-dark);font-size:9px;font-weight:700;letter-spacing:.12em}
+.tour-kicker span:last-child{color:var(--muted);letter-spacing:.04em}
+.tour-coachmark h3{font-family:Manrope,sans-serif;font-size:16px;line-height:1.25;letter-spacing:-.025em;margin:12px 0 7px}
+.tour-coachmark p{font-size:11px;line-height:1.65;color:#686d62;margin:0}
+.tour-progress{height:3px;background:#eceee7;margin:14px 0 12px;overflow:hidden}
+.tour-progress span{display:block;height:100%;background:var(--accent);transition:width .2s ease}
+.tour-actions{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tour-skip{border:0;background:transparent;padding:7px 0;color:var(--muted);font-size:10px;font-weight:600;white-space:nowrap}
+.tour-skip:hover{color:var(--ink);text-decoration:underline}
+.tour-next{white-space:normal;text-align:center;line-height:1.3}
+.dashboard-heading{align-items:center;margin-bottom:20px}
+@media(max-width:800px){.dashboard-heading{align-items:flex-start;gap:12px;flex-direction:column}.tour-coachmark{padding:15px 15px 12px}.tour-coachmark h3{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.tour-progress span{transition:none}}
