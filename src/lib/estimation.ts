@@ -36,7 +36,7 @@ export function estimateCoverage(chapters:Chapter[],progress:ProgressMap,subject
   low=Math.max(0,Math.floor(low));
   high=Math.max(low,Math.ceil(high));
   // Cap question-range width at 10, centered around the midpoint rather than pinning the lower bound.
-  if(high-low>5){const mid=(low+high)/2;low=Math.max(0,Math.round(mid-2.5));high=low+5;}
+  if(high-low>2){const mid=(low+high)/2;low=Math.max(0,Math.round(mid-1));high=low+2;}
   const expected=(low+high)/2;
   const accuracy=attemptWeight>0?accuracyWeight/attemptWeight:0;
   const correct=expected*accuracy,wrong=expected*(1-accuracy);
@@ -48,7 +48,7 @@ export function estimateCoverage(chapters:Chapter[],progress:ProgressMap,subject
  });
  const visible=bySubject.filter(x=>subject==='All'||x.subject===subject);
  let low=visible.reduce((n,x)=>n+x.low,0),high=visible.reduce((n,x)=>n+x.high,0);
- if(high-low>10){const mid=(low+high)/2;low=Math.max(0,Math.round(mid-5));high=low+10;}
+ if(high-low>2){const mid=(low+high)/2;low=Math.max(0,Math.round(mid-1));high=low+2;}
  const expected=(low+high)/2;
  const totalAccuracy=visible.reduce((n,x)=>n+x.attempted*(x.attempted>0?x.correct/x.attempted:0),0)/Math.max(1,visible.reduce((n,x)=>n+x.attempted,0));
  const markPerQuestion=totalAccuracy*4-(1-totalAccuracy);
