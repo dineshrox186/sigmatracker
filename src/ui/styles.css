@@ -173,3 +173,72 @@ html,body,#root,button,a,input,select,textarea,[role="button"]{-webkit-tap-highl
 .dashboard-heading{align-items:center;margin-bottom:20px}
 @media(max-width:800px){.dashboard-heading{align-items:flex-start;gap:12px;flex-direction:column}.tour-coachmark{padding:15px 15px 12px}.tour-coachmark h3{font-size:15px}}
 @media(prefers-reduced-motion:reduce){.tour-progress span{transition:none}}
+
+
+/* JEE 200+ checklist and its independent, live coverage estimator. */
+.plan-estimator-panel{border-color:#d4ddcd;background:linear-gradient(135deg,#fbfcf8,#f4f6ef)}
+.plan-estimator-top{display:flex;justify-content:space-between;align-items:center;gap:18px}
+.plan-total-score{display:block;font-family:Manrope,sans-serif;font-size:42px;letter-spacing:-.05em;color:var(--ink);line-height:1.05;margin:7px 0}
+.plan-total-score small{font-family:'DM Sans',sans-serif;font-size:13px;letter-spacing:0;color:var(--muted);font-weight:500}
+.plan-completion-count{min-width:120px;padding:13px 15px;border:1px solid #dfe4d8;background:#fffefa;display:flex;flex-direction:column;gap:3px}
+.plan-completion-count strong{font-family:Manrope,sans-serif;font-size:20px;color:var(--ink)}
+.plan-completion-count span{font-size:9px;color:var(--muted);margin-bottom:5px}
+.plan-progress-track,.plan-mini-track{height:8px;background:#e5e8df;overflow:hidden;border-radius:10px}
+.plan-progress-track span,.plan-mini-track span{display:block;height:100%;background:linear-gradient(90deg,#9aab88,#506b42);border-radius:10px;transition:width .18s ease}
+.plan-subject-estimates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.plan-subject-estimate{min-width:0;padding:12px;background:#fffefa;border:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.plan-subject-estimate>span{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+.plan-subject-estimate>strong{font-family:Manrope,sans-serif;font-size:20px;color:var(--ink)}
+.plan-subject-estimate>strong small{font-family:'DM Sans',sans-serif;font-size:11px;color:var(--muted);font-weight:400}
+.plan-subject-estimate>small{font-size:9px;color:var(--muted)}
+.plan-mini-track{height:5px}
+.plan-checklist-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:15px 0}
+.plan-filter-buttons{display:flex;gap:5px;flex-wrap:wrap}
+.plan-filter-buttons button{padding:8px 11px;border:1px solid var(--line);background:#fffefa;color:#64695e;font-size:10px;font-weight:600}
+.plan-filter-buttons button.selected{background:#303d2d;color:#fff;border-color:#303d2d}
+.plan-subject-panel{margin-bottom:15px}
+.plan-subject-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:11px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.plan-subject-heading .eyebrow{margin:0 0 3px}
+.plan-subject-heading h2{margin:0;font-family:Manrope,sans-serif;font-size:19px}
+.plan-subject-heading>div:last-child{text-align:right;display:flex;flex-direction:column;gap:4px}
+.plan-subject-heading>div:last-child strong{font-family:Manrope,sans-serif;font-size:17px}
+.plan-subject-heading>div:last-child small{font-size:9px;color:var(--muted)}
+.plan-class-group{margin-top:13px}
+.plan-class-group>h3{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-dark);margin:0 0 7px;padding-bottom:6px;border-bottom:1px solid #e8e9e1}
+.plan-chapter-group{margin:0 0 12px;border:1px solid #e6e7de;background:#fffefa}
+.plan-chapter-group>h4{font-size:11px;font-weight:700;margin:0;padding:10px 12px;background:#f7f7f1;border-bottom:1px solid #e9e9e2}
+.plan-check-row{display:flex;align-items:flex-start;gap:10px;padding:11px 12px;border-bottom:1px solid #efefe9;cursor:pointer}
+.plan-check-row:last-child{border-bottom:0}
+.plan-check-row:hover{background:#fbfcf7}
+.plan-check-row input{width:17px;height:17px;flex:none;margin:1px 0 0;accent-color:var(--accent)}
+.plan-check-copy{display:flex;flex-direction:column;gap:4px;flex:1;min-width:0}
+.plan-check-copy strong{font-size:10.5px;line-height:1.35;color:var(--ink)}
+.plan-check-copy small{font-size:9px;line-height:1.5;color:var(--muted)}
+.plan-check-row.is-complete .plan-check-copy strong{color:#506842}
+.plan-priority{flex:none;font-size:8px;font-weight:700;padding:4px 6px;border:1px solid var(--line);white-space:nowrap}
+.plan-priority.priority-high{background:#f8e2e1;color:#9b3435;border-color:#efceca}
+.plan-priority.priority-moderate{background:#f8edda;color:#8a683a;border-color:#eddfc4}
+.plan-priority.priority-low{background:#f2f0dd;color:#777044;border-color:#e5e1bd}
+@media(max-width:800px){
+ .plan-estimator-top{align-items:flex-start}
+ .plan-subject-estimates{gap:7px}
+ .plan-subject-estimate{padding:10px 8px}
+ .plan-subject-estimate>strong{font-size:17px}
+ .plan-check-row{padding:11px 9px;gap:8px}
+ .plan-check-copy strong{font-size:10px}
+ .plan-check-copy small{font-size:9px}
+ .plan-subject-heading h2{font-size:17px}
+}
+@media(max-width:460px){
+ .plan-estimator-top{flex-direction:column}
+ .plan-completion-count{width:100%;box-sizing:border-box;display:grid;grid-template-columns:1fr 1fr;align-items:center}
+ .plan-completion-count span{margin:0}
+ .plan-subject-estimates{grid-template-columns:1fr}
+ .plan-subject-estimate{display:grid;grid-template-columns:1fr auto;align-items:center}
+ .plan-subject-estimate .plan-mini-track{grid-column:1/-1}
+ .plan-subject-estimate>small{grid-column:1/-1}
+ .plan-checklist-toolbar{align-items:flex-start}
+ .plan-filter-buttons{width:100%}
+ .plan-filter-buttons button{flex:1}
+ .plan-priority{font-size:7px;padding:3px 4px}
+}
