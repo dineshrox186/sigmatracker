@@ -130,6 +130,9 @@ html,body,#root,button,a,input,select,textarea,[role="button"]{-webkit-tap-highl
     line-height:1.35;
     white-space:normal;
   }
+  .estimator-layout .result-grid+.panel .estimator-breakdown-table td:nth-child(3){
+    grid-column:span 2;
+  }
   .estimator-layout .result-grid+.panel .estimator-breakdown-table td:first-child{
     grid-column:1/-1;
     display:block;
