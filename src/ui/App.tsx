@@ -59,8 +59,8 @@ export default function App(){
  const setPageSafe=(p:Page)=>{setPage(p);setDrawer(false);setSelected(null)};
  const skipTour=()=>{try{localStorage.setItem('sigma-tracker:onboarding-complete','true')}catch{};setTourStep(-1);setDrawer(false)};
  const restartTour=()=>{try{localStorage.removeItem('sigma-tracker:onboarding-complete')}catch{};setPage('Dashboard');setDrawer(false);setTourStep(0)};
- const handleNavClick=(target:Page)=>{setPageSafe(target);if(tourStep===0&&target==='Chapter Tracker')setTourStep(1);else if(tourStep===1&&target==='Settings')setTourStep(2);else if(tourStep===2&&target==='Question Coverage & Score Estimator')setTourStep(3)};
- const continueTour=()=>{if(tourStep===0){setPageSafe('Chapter Tracker');setTourStep(1)}else if(tourStep===1){setPageSafe('Settings');setTourStep(2)}else if(tourStep===2){setPageSafe('Question Coverage & Score Estimator');setTourStep(3)}else skipTour()};
+ const handleNavClick=(target:Page)=>{setPageSafe(target);if(tourStep===0&&target==='Chapter Tracker')setTourStep(1);else if(tourStep===1&&target==='Settings')setTourStep(2);else if(tourStep===2&&target==='Question Coverage & Score Estimator')setTourStep(3);else if(tourStep===3&&target==='200+ Plan Checklist')setTourStep(4)};
+ const continueTour=()=>{if(tourStep===0){setPageSafe('Chapter Tracker');setTourStep(1)}else if(tourStep===1){setPageSafe('Settings');setTourStep(2)}else if(tourStep===2){setPageSafe('Question Coverage & Score Estimator');setTourStep(3)}else if(tourStep===3){setPageSafe('200+ Plan Checklist');setTourStep(4)}else skipTour()};
  const changeStatus=(cId:string,next:PrepStatus)=>update(cId,{status:next});
  const switchExam=(next:ExamMode)=>{if(next===exam)return;setExam(next);setPage('Dashboard');setDrawer(false);setSelected(null);setQuery('');setSubject('All');setCls('All');setStatusFilter('All');setDistributionQuery('');setDistributionSubject('All');setEstSubject('All');setImportMessage('')};
  const displayNavLabel=(label:Page)=>exam==='NEET'&&label==='Question Distribution — 2026'?'Question Distribution — NEET 2026':label;
@@ -131,17 +131,18 @@ function OnboardingGuide({step,drawer,onSkip,onContinue}:{step:number;drawer:boo
   {title:'Welcome to Sigma Tracker',body:'Your study workspace brings chapter progress, personal preferences and score estimates together. Start by opening the Chapter Tracker.',action:'Open Chapter Tracker'},
   {title:'Track your chapters',body:'Use each chapter’s status menu to mark it Easy / Confident, Need Revision, Hard or Unmarked. Your changes save automatically. Search and filters stay fully usable while this guide is open.',action:'Continue to Settings'},
   {title:'Set your preferences',body:'Adjust the accuracy and attempt-rate assumptions for each chapter category. These preferences personalise the question-coverage and marks estimate; you can change them at any time.',action:'View Coverage & Score Estimator'},
-  {title:'Explore your coverage estimate',body:'This page combines your chapter statuses and preferences to estimate question coverage and a raw-mark range. It is a planning aid, not a guaranteed score prediction. You can revisit your chapters and settings whenever you need.',action:'Finish tutorial'}
+  {title:'Explore your original estimator',body:'This page combines chapter statuses and your preferences to estimate question coverage and a raw-mark range. It is a planning aid, not a guaranteed score prediction.',action:'Open the 200+ plan'},
+  {title:'Track the 200+ plan',body:'Use this separate checklist for Physics, Chemistry and Mathematics. Tick a subtopic only after revising concepts, solving recent PYQs and completing timed practice. Its coverage estimate updates immediately and is saved separately from chapter statuses.',action:'Finish tutorial'}
  ];
  useEffect(()=>{
   let frame=0;
-  const selector=step===0?(window.innerWidth<=800&&!drawer?'.menu-btn':'[data-tour-target="chapter-nav"]'):step===1?'[data-tour-target="chapter-status"]':step===2?'[data-tour-target="settings-preferences"]':'[data-tour-target="estimator-result"]';
+  const selector=step===0?(window.innerWidth<=800&&!drawer?'.menu-btn':'[data-tour-target="chapter-nav"]'):step===1?'[data-tour-target="chapter-status"]':step===2?'[data-tour-target="settings-preferences"]':step===3?'[data-tour-target="estimator-result"]':'[data-tour-target="jee200-estimator"]';
   const place=()=>{
    document.querySelectorAll('.tour-highlight').forEach(el=>el.classList.remove('tour-highlight'));
    const target=document.querySelector(selector) as HTMLElement|null;
    if(target)target.classList.add('tour-highlight');
    const rect=target?.getBoundingClientRect();
-   const cardWidth=Math.min(340,window.innerWidth-24),cardHeight=238,gap=14;
+   const cardWidth=Math.min(340,window.innerWidth-24),cardHeight=252,gap=14;
    let left=12,top=14;
    if(rect){
     if(window.innerWidth>800&&rect.right+cardWidth+gap<=window.innerWidth){left=rect.right+gap;top=Math.max(12,Math.min(rect.top-10,window.innerHeight-cardHeight-12))}
